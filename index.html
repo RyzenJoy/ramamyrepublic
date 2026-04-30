@@ -1,0 +1,1746 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rama | MyRepublic Sales Expert</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --purple: #6c3ef4;
+        --purple-light: #8b5cf6;
+        --purple-dark: #4c1d95;
+        --cyan: #06b6d4;
+        --cyan-light: #67e8f9;
+        --dark: #0a0a0f;
+        --dark-2: #12121a;
+        --dark-3: #1a1a26;
+        --dark-4: #222233;
+        --text: #e8e8f0;
+        --text-muted: #9090a8;
+        --text-dim: #5a5a72;
+        --accent-green: #10b981;
+        --accent-orange: #f59e0b;
+        --accent-red: #ef4444;
+        --white: #ffffff;
+        --border: rgba(108, 62, 244, 0.25);
+        --border-subtle: rgba(255, 255, 255, 0.06);
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: "JetBrainMono-Thin.woff2";
+        background: var(--dark);
+        color: var(--text);
+        overflow-x: hidden;
+        line-height: 1.6;
+      }
+
+      /* NOISE TEXTURE OVERLAY */
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+        pointer-events: none;
+        z-index: 0;
+        opacity: 0.4;
+      }
+
+      /* NAVBAR */
+      nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 100;
+        padding: 1rem 2rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background: rgba(10, 10, 15, 0.85);
+        backdrop-filter: blur(20px);
+        border-bottom: 0.5px solid var(--border-subtle);
+      }
+
+      .nav-logo {
+        font-family: "JetBrainMono-Thin.woff2";
+        font-weight: 800;
+        font-size: 1.1rem;
+        background: linear-gradient(135deg, var(--purple-light), var(--cyan));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        letter-spacing: -0.02em;
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 2rem;
+        list-style: none;
+      }
+
+      .nav-links a {
+        color: var(--text-muted);
+        text-decoration: none;
+        font-size: 0.875rem;
+        font-weight: 400;
+        transition: color 0.2s;
+        letter-spacing: 0.01em;
+      }
+
+      .nav-links a:hover {
+        color: var(--text);
+      }
+
+      .nav-cta {
+        background: var(--purple);
+        color: white !important;
+        padding: 0.5rem 1.25rem;
+        border-radius: 100px;
+        font-weight: 500 !important;
+        transition: background 0.2s !important;
+      }
+
+      .nav-cta:hover {
+        background: var(--purple-light) !important;
+      }
+
+      /* SECTIONS */
+      section {
+        position: relative;
+        z-index: 1;
+      }
+
+      /* HERO */
+      #hero {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        padding: 7rem 2rem 4rem;
+        max-width: 1200px;
+        margin: 0 auto;
+        gap: 4rem;
+      }
+
+      .hero-content {
+        flex: 1;
+      }
+
+      .hero-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        background: rgba(108, 62, 244, 0.15);
+        border: 0.5px solid rgba(108, 62, 244, 0.4);
+        border-radius: 100px;
+        padding: 0.35rem 1rem;
+        font-size: 0.8rem;
+        color: var(--purple-light);
+        margin-bottom: 1.5rem;
+        font-weight: 500;
+        letter-spacing: 0.02em;
+        text-transform: uppercase;
+      }
+
+      .hero-badge span {
+        width: 6px;
+        height: 6px;
+        background: var(--accent-green);
+        border-radius: 50%;
+        display: inline-block;
+        animation: pulse 2s infinite;
+      }
+
+      @keyframes pulse {
+        0%,
+        100% {
+          opacity: 1;
+          transform: scale(1);
+        }
+        50% {
+          opacity: 0.5;
+          transform: scale(0.8);
+        }
+      }
+
+      .hero-name {
+        font-family: "JetBrainMono-Thin.woff2";
+        font-size: clamp(2.5rem, 5vw, 4rem);
+        font-weight: 800;
+        line-height: 1.05;
+        letter-spacing: -0.03em;
+        margin-bottom: 0.25rem;
+      }
+
+      .hero-name .highlight {
+        background: linear-gradient(
+          135deg,
+          var(--purple-light) 0%,
+          var(--cyan) 100%
+        );
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+
+      .hero-role {
+        font-size: 1.1rem;
+        color: var(--text-muted);
+        font-weight: 300;
+        margin-bottom: 1.5rem;
+        letter-spacing: 0.02em;
+      }
+
+      .hero-desc {
+        font-size: 1rem;
+        color: var(--text-muted);
+        max-width: 520px;
+        line-height: 1.8;
+        margin-bottom: 2.5rem;
+      }
+
+      .hero-stats {
+        display: flex;
+        gap: 2rem;
+        margin-bottom: 2.5rem;
+      }
+
+      .hero-stat {
+        text-align: left;
+      }
+
+      .hero-stat .num {
+        font-family: "JetBrainMono-Thin.woff2";
+        font-size: 2rem;
+        font-weight: 800;
+        line-height: 1;
+        background: linear-gradient(135deg, var(--purple-light), var(--cyan));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+
+      .hero-stat .label {
+        font-size: 0.75rem;
+        color: var(--text-dim);
+        margin-top: 0.25rem;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+      }
+
+      .hero-btns {
+        display: flex;
+        gap: 1rem;
+        flex-wrap: wrap;
+      }
+
+      .btn-primary {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        background: var(--purple);
+        color: white;
+        padding: 0.875rem 2rem;
+        border-radius: 100px;
+        font-weight: 500;
+        font-size: 0.95rem;
+        text-decoration: none;
+        transition: all 0.2s;
+        border: none;
+        cursor: pointer;
+      }
+
+      .btn-primary:hover {
+        background: var(--purple-light);
+        transform: translateY(-2px);
+      }
+
+      .btn-secondary {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        background: transparent;
+        color: var(--text);
+        padding: 0.875rem 2rem;
+        border-radius: 100px;
+        font-weight: 500;
+        font-size: 0.95rem;
+        text-decoration: none;
+        transition: all 0.2s;
+        border: 0.5px solid var(--border);
+        cursor: pointer;
+      }
+
+      .btn-secondary:hover {
+        background: var(--dark-3);
+        border-color: var(--purple-light);
+      }
+
+      /* HERO PHOTO */
+      .hero-photo {
+        flex-shrink: 0;
+        position: relative;
+      }
+
+      .photo-frame {
+        width: 300px;
+        height: 360px;
+        border-radius: 24px;
+        overflow: hidden;
+        position: relative;
+        border: 1px solid var(--border);
+      }
+
+      .photo-frame img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center top;
+        filter: saturate(0.9);
+      }
+
+      .photo-frame::after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        height: 40%;
+        background: linear-gradient(to top, rgba(10, 10, 15, 0.8), transparent);
+      }
+
+      .photo-badge {
+        position: absolute;
+        bottom: -16px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: var(--dark-3);
+        border: 0.5px solid var(--border);
+        border-radius: 100px;
+        padding: 0.5rem 1.25rem;
+        font-size: 0.8rem;
+        white-space: nowrap;
+        font-weight: 500;
+        color: var(--cyan-light);
+        backdrop-filter: blur(10px);
+      }
+
+      .photo-glow {
+        position: absolute;
+        inset: -20px;
+        background: radial-gradient(
+          ellipse at center,
+          rgba(108, 62, 244, 0.2),
+          transparent 70%
+        );
+        border-radius: 32px;
+        pointer-events: none;
+        z-index: -1;
+      }
+
+      /* ABOUT SECTION */
+      #about {
+        padding: 6rem 2rem;
+        background: var(--dark-2);
+        border-top: 0.5px solid var(--border-subtle);
+        border-bottom: 0.5px solid var(--border-subtle);
+      }
+
+      .section-inner {
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+
+      .section-label {
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        letter-spacing: 0.15em;
+        color: var(--purple-light);
+        font-weight: 500;
+        margin-bottom: 1rem;
+      }
+
+      .section-title {
+        font-family: "JetBrainMono-Thin.woff2";
+        font-size: clamp(1.75rem, 3.5vw, 2.75rem);
+        font-weight: 800;
+        line-height: 1.1;
+        letter-spacing: -0.03em;
+        margin-bottom: 1.5rem;
+        max-width: 600px;
+      }
+
+      .about-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 4rem;
+        align-items: start;
+        margin-top: 3rem;
+      }
+
+      .about-text p {
+        color: var(--text-muted);
+        line-height: 1.9;
+        margin-bottom: 1.25rem;
+        font-size: 0.975rem;
+      }
+
+      .about-text p strong {
+        color: var(--text);
+        font-weight: 500;
+      }
+
+      .skills-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+      }
+
+      .skill-card {
+        background: var(--dark-3);
+        border: 0.5px solid var(--border-subtle);
+        border-radius: 16px;
+        padding: 1.25rem;
+        transition: border-color 0.2s;
+      }
+
+      .skill-card:hover {
+        border-color: var(--border);
+      }
+
+      .skill-icon {
+        width: 36px;
+        height: 36px;
+        background: rgba(108, 62, 244, 0.15);
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 0.75rem;
+        font-size: 1.1rem;
+      }
+
+      .skill-name {
+        font-family: "JetBrainMono-Thin.woff2";
+        font-size: 0.875rem;
+        font-weight: 700;
+        margin-bottom: 0.25rem;
+      }
+
+      .skill-desc {
+        font-size: 0.78rem;
+        color: var(--text-dim);
+        line-height: 1.5;
+      }
+
+      /* INTERNET JOURNEY SECTION */
+      #internet {
+        padding: 7rem 2rem;
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+
+      .journey-intro {
+        max-width: 700px;
+        color: var(--text-muted);
+        font-size: 1rem;
+        line-height: 1.8;
+        margin-top: 1rem;
+        margin-bottom: 4rem;
+      }
+
+      .journey-steps {
+        display: flex;
+        flex-direction: column;
+        gap: 0;
+        position: relative;
+      }
+
+      .journey-steps::before {
+        content: "";
+        position: absolute;
+        left: 31px;
+        top: 32px;
+        bottom: 32px;
+        width: 1px;
+        background: linear-gradient(to bottom, var(--purple), var(--cyan));
+        opacity: 0.4;
+      }
+
+      .journey-step {
+        display: flex;
+        gap: 2rem;
+        padding: 1.5rem 0;
+        position: relative;
+      }
+
+      .step-node {
+        flex-shrink: 0;
+        width: 64px;
+        height: 64px;
+        border-radius: 16px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+        position: relative;
+        z-index: 1;
+        border: 0.5px solid var(--border-subtle);
+      }
+
+      .step-node.backbone {
+        background: rgba(108, 62, 244, 0.2);
+      }
+      .step-node.isp {
+        background: rgba(6, 182, 212, 0.15);
+      }
+      .step-node.pop {
+        background: rgba(16, 185, 129, 0.15);
+      }
+      .step-node.olt {
+        background: rgba(245, 158, 11, 0.15);
+      }
+      .step-node.fiber {
+        background: rgba(239, 68, 68, 0.15);
+      }
+      .step-node.router {
+        background: rgba(139, 92, 246, 0.2);
+      }
+      .step-node.device {
+        background: rgba(6, 182, 212, 0.15);
+      }
+
+      .step-content {
+        flex: 1;
+        padding-top: 0.75rem;
+      }
+
+      .step-num {
+        font-size: 0.7rem;
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+        color: var(--text-dim);
+        margin-bottom: 0.25rem;
+      }
+
+      .step-title {
+        ffont-family: "JetBrainMono-Thin.woff2";
+        font-size: 1.1rem;
+        font-weight: 700;
+        margin-bottom: 0.5rem;
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+      }
+
+      .step-tag {
+        font-size: 0.7rem;
+        padding: 0.2rem 0.6rem;
+        border-radius: 100px;
+        font-weight: 500;
+        font-family: "JetBrainMono-Thin.woff2";
+      }
+
+      .tag-infra {
+        background: rgba(108, 62, 244, 0.15);
+        color: var(--purple-light);
+      }
+      .tag-isp {
+        background: rgba(6, 182, 212, 0.15);
+        color: var(--cyan);
+      }
+      .tag-network {
+        background: rgba(16, 185, 129, 0.15);
+        color: #6ee7b7;
+      }
+      .tag-hardware {
+        background: rgba(245, 158, 11, 0.15);
+        color: #fcd34d;
+      }
+      .tag-home {
+        background: rgba(239, 68, 68, 0.15);
+        color: #fca5a5;
+      }
+
+      .step-desc {
+        font-size: 0.9rem;
+        color: var(--text-muted);
+        line-height: 1.8;
+        max-width: 680px;
+      }
+
+      .step-specs {
+        display: flex;
+        gap: 1.5rem;
+        margin-top: 0.75rem;
+        flex-wrap: wrap;
+      }
+
+      .spec-item {
+        font-size: 0.78rem;
+        color: var(--text-dim);
+        display: flex;
+        align-items: center;
+        gap: 0.4rem;
+      }
+
+      .spec-item::before {
+        content: "";
+        width: 4px;
+        height: 4px;
+        background: var(--purple-light);
+        border-radius: 50%;
+        display: inline-block;
+      }
+
+      /* PACKAGES SECTION */
+      #packages {
+        padding: 7rem 2rem;
+        background: var(--dark-2);
+        border-top: 0.5px solid var(--border-subtle);
+      }
+
+      .packages-inner {
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+
+      .packages-intro {
+        max-width: 600px;
+        color: var(--text-muted);
+        margin-top: 1rem;
+        margin-bottom: 4rem;
+        font-size: 0.975rem;
+        line-height: 1.8;
+      }
+
+      .benefits-row {
+        display: flex;
+        gap: 1.5rem;
+        flex-wrap: wrap;
+        margin-bottom: 3rem;
+      }
+
+      .benefit-pill {
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+        background: var(--dark-3);
+        border: 0.5px solid var(--border-subtle);
+        border-radius: 100px;
+        padding: 0.5rem 1rem;
+        font-size: 0.825rem;
+        color: var(--text-muted);
+      }
+
+      .benefit-pill .dot {
+        width: 8px;
+        height: 8px;
+        background: var(--accent-green);
+        border-radius: 50%;
+        flex-shrink: 0;
+      }
+
+      .packages-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 1rem;
+        margin-bottom: 2rem;
+      }
+
+      .pkg-card {
+        background: var(--dark-3);
+        border: 0.5px solid var(--border-subtle);
+        border-radius: 20px;
+        padding: 1.5rem;
+        position: relative;
+        transition: all 0.25s;
+        overflow: hidden;
+      }
+
+      .pkg-card:hover {
+        border-color: var(--border);
+        transform: translateY(-4px);
+      }
+
+      .pkg-card.featured {
+        border-color: var(--purple);
+        background: rgba(108, 62, 244, 0.08);
+      }
+
+      .pkg-card.featured::before {
+        content: "🔥 Terlaris";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        background: var(--purple);
+        text-align: center;
+        font-size: 0.7rem;
+        font-weight: 600;
+        padding: 0.3rem;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+      }
+
+      .pkg-card.featured .pkg-top {
+        margin-top: 1.5rem;
+      }
+
+      .pkg-promo {
+        display: inline-block;
+        background: rgba(239, 68, 68, 0.15);
+        color: #fca5a5;
+        font-size: 0.7rem;
+        font-weight: 600;
+        padding: 0.2rem 0.6rem;
+        border-radius: 100px;
+        margin-bottom: 0.75rem;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+      }
+
+      .pkg-name {
+        font-family: "JetBrainMono-Thin.woff2";
+        font-size: 0.875rem;
+        font-weight: 700;
+        color: var(--text-muted);
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        margin-bottom: 0.25rem;
+      }
+
+      .pkg-speed {
+        font-family: "JetBrainMono-Thin.woff2";
+        font-size: 1.75rem;
+        font-weight: 800;
+        line-height: 1;
+        margin-bottom: 0.25rem;
+      }
+
+      .pkg-speed .unit {
+        font-size: 0.875rem;
+        font-weight: 400;
+        color: var(--text-muted);
+      }
+
+      .pkg-divider {
+        height: 0.5px;
+        background: var(--border-subtle);
+        margin: 1rem 0;
+      }
+
+      .pkg-price {
+        font-family: "JetBrainMono-Thin.woff2";
+        font-size: 1.25rem;
+        font-weight: 700;
+        color: var(--text);
+      }
+
+      .pkg-price .per {
+        font-size: 0.75rem;
+        color: var(--text-dim);
+        font-weight: 400;
+        font-family: "JetBrainMono-Thin.woff2";
+      }
+
+      .pkg-cta {
+        display: block;
+        text-align: center;
+        margin-top: 1.25rem;
+        padding: 0.625rem;
+        border-radius: 100px;
+        font-size: 0.825rem;
+        font-weight: 500;
+        text-decoration: none;
+        transition: all 0.2s;
+        border: 0.5px solid var(--border);
+        color: var(--text-muted);
+      }
+
+      .pkg-cta:hover {
+        background: var(--dark-4);
+        color: var(--text);
+      }
+      .pkg-card.featured .pkg-cta {
+        background: var(--purple);
+        border-color: var(--purple);
+        color: white;
+      }
+
+      .pkg-card.featured .pkg-cta:hover {
+        background: var(--purple-light);
+      }
+
+      /* WHY SECTION */
+      #why {
+        padding: 7rem 2rem;
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+
+      .why-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.5rem;
+        margin-top: 3rem;
+      }
+
+      .why-card {
+        background: var(--dark-2);
+        border: 0.5px solid var(--border-subtle);
+        border-radius: 20px;
+        padding: 2rem;
+        transition: all 0.25s;
+      }
+
+      .why-card:hover {
+        border-color: var(--border);
+        transform: translateY(-4px);
+      }
+
+      .why-icon {
+        width: 48px;
+        height: 48px;
+        border-radius: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.4rem;
+        margin-bottom: 1.25rem;
+      }
+
+      .why-icon.purple {
+        background: rgba(108, 62, 244, 0.15);
+      }
+      .why-icon.cyan {
+        background: rgba(6, 182, 212, 0.12);
+      }
+      .why-icon.green {
+        background: rgba(16, 185, 129, 0.12);
+      }
+      .why-icon.amber {
+        background: rgba(245, 158, 11, 0.12);
+      }
+      .why-icon.pink {
+        background: rgba(239, 68, 68, 0.12);
+      }
+      .why-icon.blue {
+        background: rgba(59, 130, 246, 0.12);
+      }
+
+      .why-title {
+        font-family: "JetBrainMono-Thin.woff2";
+        font-size: 1rem;
+        font-weight: 700;
+        margin-bottom: 0.5rem;
+      }
+
+      .why-desc {
+        font-size: 0.875rem;
+        color: var(--text-muted);
+        line-height: 1.7;
+      }
+
+      /* CTA SECTION */
+      #cta {
+        padding: 7rem 2rem;
+        background: var(--dark-2);
+        border-top: 0.5px solid var(--border-subtle);
+        text-align: center;
+      }
+
+      .cta-inner {
+        max-width: 700px;
+        margin: 0 auto;
+      }
+
+      .cta-title {
+        font-family: "JetBrainMono-Thin.woff2";
+        font-size: clamp(2rem, 4vw, 3.25rem);
+        font-weight: 800;
+        line-height: 1.1;
+        letter-spacing: -0.03em;
+        margin-bottom: 1.25rem;
+      }
+
+      .cta-sub {
+        color: var(--text-muted);
+        font-size: 1rem;
+        margin-bottom: 3rem;
+        line-height: 1.8;
+      }
+
+      .cta-contact {
+        display: flex;
+        justify-content: center;
+        gap: 1rem;
+        flex-wrap: wrap;
+      }
+
+      .contact-pill {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        background: var(--dark-3);
+        border: 0.5px solid var(--border);
+        border-radius: 100px;
+        padding: 0.875rem 1.5rem;
+        text-decoration: none;
+        color: var(--text);
+        transition: all 0.2s;
+        font-size: 0.9rem;
+        font-weight: 500;
+      }
+
+      .contact-pill:hover {
+        background: var(--dark-4);
+        border-color: var(--purple-light);
+        transform: translateY(-2px);
+      }
+
+      .contact-pill.wa {
+        border-color: rgba(16, 185, 129, 0.4);
+      }
+      .contact-pill.wa:hover {
+        border-color: var(--accent-green);
+      }
+
+      /* FOOTER */
+      footer {
+        padding: 2rem;
+        border-top: 0.5px solid var(--border-subtle);
+        text-align: center;
+        font-size: 0.8rem;
+        color: var(--text-dim);
+      }
+
+      footer span {
+        color: var(--purple-light);
+      }
+
+      /* SCROLLBAR */
+      ::-webkit-scrollbar {
+        width: 6px;
+      }
+      ::-webkit-scrollbar-track {
+        background: var(--dark);
+      }
+      ::-webkit-scrollbar-thumb {
+        background: var(--dark-4);
+        border-radius: 3px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: var(--purple-dark);
+      }
+
+      /* ANIMATE */
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(24px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .fade-up {
+        animation: fadeUp 0.7s ease forwards;
+      }
+      .delay-1 {
+        animation-delay: 0.1s;
+        opacity: 0;
+      }
+      .delay-2 {
+        animation-delay: 0.2s;
+        opacity: 0;
+      }
+      .delay-3 {
+        animation-delay: 0.35s;
+        opacity: 0;
+      }
+      .delay-4 {
+        animation-delay: 0.5s;
+        opacity: 0;
+      }
+      .delay-5 {
+        animation-delay: 0.65s;
+        opacity: 0;
+      }
+
+      /* GLOW ORBS */
+      .orb {
+        position: fixed;
+        border-radius: 50%;
+        filter: blur(80px);
+        pointer-events: none;
+        z-index: 0;
+      }
+
+      .orb-1 {
+        width: 500px;
+        height: 500px;
+        background: rgba(108, 62, 244, 0.08);
+        top: -200px;
+        right: -200px;
+      }
+
+      .orb-2 {
+        width: 400px;
+        height: 400px;
+        background: rgba(6, 182, 212, 0.06);
+        bottom: 20%;
+        left: -150px;
+      }
+
+      /* RESPONSIVE */
+      @media (max-width: 768px) {
+        #hero {
+          flex-direction: column-reverse;
+          padding-top: 6rem;
+        }
+        .hero-photo .photo-frame {
+          width: 240px;
+          height: 280px;
+        }
+        .about-grid {
+          grid-template-columns: 1fr;
+        }
+        .why-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+        .nav-links {
+          display: none;
+        }
+        .packages-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+
+      @media (max-width: 500px) {
+        .why-grid {
+          grid-template-columns: 1fr;
+        }
+        .packages-grid {
+          grid-template-columns: 1fr;
+        }
+        .skills-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      /* Speed color coding */
+      .speed-entry {
+        color: #a5b4fc;
+      }
+      .speed-eco {
+        color: #6ee7b7;
+      }
+      .speed-jet {
+        color: var(--cyan);
+      }
+      .speed-neo {
+        color: #fcd34d;
+      }
+      .speed-velo {
+        color: #f97316;
+      }
+      .speed-nexus {
+        color: #c084fc;
+      }
+      .speed-prime {
+        color: #38bdf8;
+      }
+      .speed-wonder {
+        color: #f472b6;
+      }
+      .speed-ultra {
+        color: #4ade80;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ORBS -->
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+
+    <!-- NAVBAR -->
+    <nav>
+      <div class="nav-logo">RAMA · MyRepublic</div>
+      <ul class="nav-links">
+        <li><a href="#about">Tentang Saya</a></li>
+        <li><a href="#internet">Cara Kerja Internet</a></li>
+        <li><a href="#packages">Paket</a></li>
+        <li><a href="#why">Keunggulan</a></li>
+        <li><a href="#cta" class="nav-cta">Hubungi Saya</a></li>
+      </ul>
+    </nav>
+
+    <!-- HERO -->
+    <div style="position: relative; z-index: 1">
+      <section id="hero">
+        <div class="hero-content">
+          <div class="hero-badge fade-up delay-1">
+            <span></span> Sales Specialist · MyRepublic
+          </div>
+          <h1 class="hero-name fade-up delay-2">
+            Muhammad<br />
+            <span class="highlight">Octaviano</span><br />
+            Ramadhani
+          </h1>
+          <p class="hero-role fade-up delay-3">
+            Internet Sales Expert · Fiber Optic Specialist
+          </p>
+          <p class="hero-desc fade-up delay-4">
+            Saya adalah sales specialist MyRepublic yang berdedikasi untuk
+            menghubungkan rumah dan bisnis Anda dengan internet fiber optik
+            berkecepatan tinggi. Lebih dari sekadar menjual paket — saya
+            memastikan Anda mendapatkan solusi internet yang
+            <strong>tepat, stabil, dan sesuai kebutuhan</strong>.
+          </p>
+          <div class="hero-stats fade-up delay-4">
+            <div class="hero-stat">
+              <div class="num">1 Gbps</div>
+              <div class="label">Kecepatan Maks</div>
+            </div>
+            <div class="hero-stat">
+              <div class="num">8+</div>
+              <div class="label">Paket Tersedia</div>
+            </div>
+            <div class="hero-stat">
+              <div class="num">50%</div>
+              <div class="label">Promo April 2026</div>
+            </div>
+          </div>
+          <div class="hero-btns fade-up delay-5">
+            <a href="#cta" class="btn-primary">💬 Konsultasi Gratis</a>
+            <a href="#packages" class="btn-secondary">📦 Lihat Paket</a>
+          </div>
+        </div>
+        <div class="hero-photo fade-up delay-3">
+          <div class="photo-glow"></div>
+          <div class="photo-frame">
+            <img
+              src="photo.jpeg"
+              alt="Muhammad Octaviano Ramadhani"
+              onerror="
+                this.style.display = 'none';
+                this.parentElement.style.background =
+                  'linear-gradient(135deg,rgba(108,62,244,0.3),rgba(6,182,212,0.2))';
+                this.parentElement.innerHTML +=
+                  '<div style=\'position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0.5rem\'><div style=\'font-size:4rem\'>👨‍💼</div><div style=\'font-size:0.85rem;color:#9090A8\'>Foto Profil</div></div>';
+              "
+            />
+          </div>
+          <div class="photo-badge">🌐 MyRepublic · Sinarmas</div>
+        </div>
+      </section>
+
+      <!-- ABOUT -->
+      <section id="about">
+        <div class="section-inner">
+          <div class="section-label">Tentang Saya</div>
+          <h2 class="section-title">
+            Bukan Sekadar Sales — Konsultan Internet Anda
+          </h2>
+          <div class="about-grid">
+            <div class="about-text">
+              <p>
+                Halo! Saya <strong>Rama</strong>, Sales Specialist MyRepublic
+                yang bekerja di bawah jaringan distribusi Sinarmas. Saya percaya
+                bahwa internet bukan lagi kemewahan — ini adalah
+                <strong>kebutuhan dasar</strong> seperti listrik dan air.
+              </p>
+              <p>
+                Tugas saya bukan hanya menjual paket internet, tetapi memastikan
+                Anda <strong>memahami apa yang Anda beli</strong>. Dari
+                teknologi fiber optik hingga perbedaan kecepatan upload/download
+                — saya siap menjelaskan semuanya dengan bahasa yang mudah
+                dipahami.
+              </p>
+              <p>
+                Dengan paket promo spesial April 2026 hingga
+                <strong>50% off</strong>, sekarang adalah waktu terbaik untuk
+                upgrade ke internet yang benar-benar cepat dan stabil. Hubungi
+                saya dan kita tentukan paket terbaik untuk Anda.
+              </p>
+              <p>
+                📍 Melayani area:
+                <strong>Kediri, Tulungagung, dan sekitarnya</strong>
+              </p>
+            </div>
+            <div class="skills-grid">
+              <div class="skill-card">
+                <div class="skill-icon">🎯</div>
+                <div class="skill-name">Konsultasi Personal</div>
+                <div class="skill-desc">
+                  Analisis kebutuhan internet rumah atau bisnis Anda secara
+                  mendalam
+                </div>
+              </div>
+              <div class="skill-card">
+                <div class="skill-icon">⚡</div>
+                <div class="skill-name">Proses Cepat</div>
+                <div class="skill-desc">
+                  Pendaftaran hingga instalasi dalam hitungan hari kerja
+                </div>
+              </div>
+              <div class="skill-card">
+                <div class="skill-icon">🛡️</div>
+                <div class="skill-name">After Sales Support</div>
+                <div class="skill-desc">
+                  Saya tetap standby setelah pemasangan untuk memastikan koneksi
+                  optimal
+                </div>
+              </div>
+              <div class="skill-card">
+                <div class="skill-icon">📊</div>
+                <div class="skill-name">Edukasi Teknis</div>
+                <div class="skill-desc">
+                  Penjelasan lengkap cara kerja internet fiber dari backbone ke
+                  rumah
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- INTERNET JOURNEY -->
+      <section id="internet">
+        <div class="section-label">Cara Kerja Internet</div>
+        <h2 class="section-title">Dari Backbone Global Hingga Ke Layar Anda</h2>
+        <p class="journey-intro">
+          Pernahkah Anda bertanya-tanya bagaimana data bisa melintasi ribuan
+          kilometer dalam milidetik? Berikut perjalanan panjang sinyal internet
+          — dari kabel bawah laut hingga streaming YouTube di kamar Anda.
+        </p>
+        <div class="journey-steps">
+          <div class="journey-step">
+            <div class="step-node backbone">🌊</div>
+            <div class="step-content">
+              <div class="step-num">Tahap 01</div>
+              <div class="step-title">
+                Backbone Internet Global
+                <span class="step-tag tag-infra">Infrastruktur Dunia</span>
+              </div>
+              <p class="step-desc">
+                Semua data internet berawal dari
+                <strong>submarine cable</strong> — kabel serat optik bawah laut
+                yang menghubungkan benua-benua. Kabel ini mampu mengirimkan data
+                hingga <strong>petabit per detik</strong> menggunakan teknologi
+                DWDM (Dense Wavelength Division Multiplexing) yang memungkinkan
+                ratusan "jalur cahaya" berbeda dalam satu kabel fisik. Indonesia
+                terkoneksi melalui kabel seperti SEA-ME-WE 3, SEA-ME-WE 5, dan
+                JASUKA.
+              </p>
+              <div class="step-specs">
+                <span class="spec-item">Kapasitas hingga Petabit/s</span>
+                <span class="spec-item">Teknologi DWDM</span>
+                <span class="spec-item">Kecepatan cahaya ~200.000 km/s</span>
+                <span class="spec-item">Kedalaman hingga 8.000 meter</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="journey-step">
+            <div class="step-node isp">🏢</div>
+            <div class="step-content">
+              <div class="step-num">Tahap 02</div>
+              <div class="step-title">
+                Tier 1 & Tier 2 ISP
+                <span class="step-tag tag-isp">Internet Exchange</span>
+              </div>
+              <p class="step-desc">
+                Data masuk ke Indonesia melalui
+                <strong>Internet Exchange Point (IXP)</strong> seperti IIX
+                (Indonesia Internet Exchange) di Jakarta. Di sini, ISP Tier 1
+                (pemilik backbone nasional) mendistribusikan bandwidth ke ISP
+                Tier 2 seperti MyRepublic. Proses ini disebut
+                <strong>peering</strong> — pertukaran trafik antar jaringan
+                secara langsung untuk mengurangi latensi.
+              </p>
+              <div class="step-specs">
+                <span class="spec-item">BGP Routing Protocol</span>
+                <span class="spec-item">Peering & Transit</span>
+                <span class="spec-item">IIX Jakarta sebagai hub</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="journey-step">
+            <div class="step-node pop">🗼</div>
+            <div class="step-content">
+              <div class="step-num">Tahap 03</div>
+              <div class="step-title">
+                Point of Presence (PoP)
+                <span class="step-tag tag-network">Network Core</span>
+              </div>
+              <p class="step-desc">
+                MyRepublic memiliki <strong>PoP (Point of Presence)</strong> di
+                berbagai kota besar Indonesia. PoP adalah pusat distribusi
+                regional — bangunan berisi server, router, dan switch berdaya
+                besar. Dari sini, koneksi didistribusikan ke area-area yang
+                lebih kecil menggunakan kabel fiber optik backbone regional
+                berkapasitas <strong>10 Gbps hingga 100 Gbps</strong>.
+              </p>
+              <div class="step-specs">
+                <span class="spec-item">Kapasitas 10-100 Gbps per link</span>
+                <span class="spec-item">Redundansi multi-jalur</span>
+                <span class="spec-item">Data center tier N+1</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="journey-step">
+            <div class="step-node olt">⚙️</div>
+            <div class="step-content">
+              <div class="step-num">Tahap 04</div>
+              <div class="step-title">
+                OLT & Distribusi Fiber
+                <span class="step-tag tag-hardware">Hardware</span>
+              </div>
+              <p class="step-desc">
+                <strong>OLT (Optical Line Terminal)</strong> adalah jantung
+                jaringan GPON fiber optik. Perangkat ini mengatur ratusan
+                koneksi pelanggan sekaligus menggunakan teknologi
+                <strong>passive splitter</strong> — satu kabel fiber dari OLT
+                dipecah ke banyak rumah tanpa memerlukan listrik aktif di tiap
+                persimpangan. Sinyal cahaya laser merambat dalam kabel dengan
+                atenuasi minimal bahkan jarak puluhan kilometer.
+              </p>
+              <div class="step-specs">
+                <span class="spec-item">Teknologi GPON / XGS-PON</span>
+                <span class="spec-item">Passive splitter 1:32 atau 1:64</span>
+                <span class="spec-item">Jarak hingga 20 km dari OLT</span>
+                <span class="spec-item"
+                  >Downstream 2.5 Gbps / Upstream 1.25 Gbps</span
+                >
+              </div>
+            </div>
+          </div>
+
+          <div class="journey-step">
+            <div class="step-node fiber">🔦</div>
+            <div class="step-content">
+              <div class="step-num">Tahap 05</div>
+              <div class="step-title">
+                Kabel Fiber Optik ke Rumah
+                <span class="step-tag tag-home">Last Mile</span>
+              </div>
+              <p class="step-desc">
+                Inilah yang membedakan MyRepublic dari layanan berbasis tembaga
+                — koneksi fisik ke rumah Anda menggunakan
+                <strong>kabel fiber optik single-mode</strong> yang mengirimkan
+                data sebagai pulsa cahaya. Tidak ada gangguan elektromagnetik,
+                tidak terpengaruh jarak, dan mampu membawa kecepatan simetris
+                (upload = download). Ini disebut
+                <strong>FTTH (Fiber to the Home)</strong>.
+              </p>
+              <div class="step-specs">
+                <span class="spec-item">Fiber single-mode SMF-28</span>
+                <span class="spec-item">Tidak terpengaruh interferensi</span>
+                <span class="spec-item">Upload = Download (simetris)</span>
+                <span class="spec-item">Umur pakai 25+ tahun</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="journey-step">
+            <div class="step-node router">📡</div>
+            <div class="step-content">
+              <div class="step-num">Tahap 06</div>
+              <div class="step-title">
+                ONT & Router Wi-Fi
+                <span class="step-tag tag-hardware">Perangkat Rumah</span>
+              </div>
+              <p class="step-desc">
+                Di rumah Anda, kabel fiber terhubung ke
+                <strong>ONT (Optical Network Terminal)</strong> — perangkat yang
+                mengkonversi sinyal cahaya menjadi sinyal elektrik. Kemudian
+                router Wi-Fi menyebarkan koneksi ke seluruh perangkat di rumah.
+                MyRepublic menyediakan router modern dengan
+                <strong>Wi-Fi 5 (802.11ac)</strong> yang mampu menjangkau
+                seluruh ruangan dengan stabil.
+              </p>
+              <div class="step-specs">
+                <span class="spec-item">ONT konversi optik ke elektrik</span>
+                <span class="spec-item">Wi-Fi 5 / 802.11ac dual-band</span>
+                <span class="spec-item">Gratis instalasi & perangkat</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="journey-step">
+            <div class="step-node device">📱</div>
+            <div class="step-content">
+              <div class="step-num">Tahap 07</div>
+              <div class="step-title">
+                Semua Perangkat Anda Terhubung 🎉
+                <span class="step-tag tag-isp">End User</span>
+              </div>
+              <p class="step-desc">
+                Dari sinyal yang menempuh ribuan kilometer dalam milidetik —
+                kini internet hadir di genggaman Anda. Streaming 4K tanpa
+                buffering, video call HD tanpa putus, gaming online tanpa lag.
+                Itulah kekuatan <strong>fiber optik MyRepublic</strong>:
+                kecepatan backbone global, hingga ke layar Anda.
+              </p>
+              <div class="step-specs">
+                <span class="spec-item">Latensi &lt; 10ms ke server lokal</span>
+                <span class="spec-item">Unlimited tanpa FUP</span>
+                <span class="spec-item">Stabil 24/7 anti-lag</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PACKAGES -->
+      <section id="packages">
+        <div class="packages-inner">
+          <div class="section-label">Paket Internet</div>
+          <h2 class="section-title">Pilih Paket Yang Pas Untuk Anda</h2>
+          <p class="packages-intro">
+            Semua paket menggunakan teknologi fiber optik murni (FTTH) dengan
+            koneksi simetris upload = download. Promo spesial April 2026 —
+            diskon hingga 50%!
+          </p>
+          <div class="benefits-row">
+            <div class="benefit-pill">
+              <div class="dot"></div>
+              Gratis Biaya Instalasi
+            </div>
+            <div class="benefit-pill">
+              <div class="dot"></div>
+              Internet Unlimited (Tanpa FUP)
+            </div>
+            <div class="benefit-pill">
+              <div class="dot"></div>
+              Koneksi Stabil Anti Lag
+            </div>
+            <div class="benefit-pill">
+              <div class="dot"></div>
+              Kabel Fiber Optik Murni
+            </div>
+            <div class="benefit-pill">
+              <div class="dot"></div>
+              Upload & Download Sama Cepat
+            </div>
+          </div>
+          <div class="packages-grid">
+            <div class="pkg-card">
+              <span class="pkg-promo">50% OFF</span>
+              <div class="pkg-name">New Ring</div>
+              <div class="pkg-speed speed-entry">
+                10 <span class="unit">Mbps</span>
+              </div>
+              <div class="pkg-divider"></div>
+              <div class="pkg-price">
+                Rp 110.000 <span class="per">/bulan</span>
+              </div>
+              <a href="#cta" class="pkg-cta">Pesan Sekarang</a>
+            </div>
+
+            <div class="pkg-card">
+              <span class="pkg-promo">50% OFF</span>
+              <div class="pkg-name">New Eco</div>
+              <div class="pkg-speed speed-eco">
+                15 <span class="unit">Mbps</span>
+              </div>
+              <div class="pkg-divider"></div>
+              <div class="pkg-price">
+                Rp 166.500 <span class="per">/bulan</span>
+              </div>
+              <a href="#cta" class="pkg-cta">Pesan Sekarang</a>
+            </div>
+
+            <div class="pkg-card">
+              <span class="pkg-promo">50% OFF</span>
+              <div class="pkg-name">JET</div>
+              <div class="pkg-speed speed-jet">
+                20 <span class="unit">Mbps</span>
+              </div>
+              <div class="pkg-divider"></div>
+              <div class="pkg-price">
+                Rp 205.295 <span class="per">/bulan</span>
+              </div>
+              <a href="#cta" class="pkg-cta">Pesan Sekarang</a>
+            </div>
+
+            <div class="pkg-card">
+              <span class="pkg-promo">50% OFF</span>
+              <div class="pkg-name">NEO</div>
+              <div class="pkg-speed speed-neo">
+                100 <span class="unit">Mbps</span>
+              </div>
+              <div class="pkg-divider"></div>
+              <div class="pkg-price">
+                Rp 233.100 <span class="per">/bulan</span>
+              </div>
+              <a href="#cta" class="pkg-cta">Pesan Sekarang</a>
+            </div>
+
+            <div class="pkg-card featured">
+              <div class="pkg-top">
+                <span class="pkg-promo">UPGRADE!</span>
+                <div class="pkg-name">VELO</div>
+                <div class="pkg-speed speed-velo">
+                  300 <span class="unit">Mbps</span>
+                </div>
+                <div
+                  style="
+                    font-size: 0.72rem;
+                    color: var(--text-dim);
+                    margin-top: 0.25rem;
+                  "
+                >
+                  Was 150 Mbps → Now 300 Mbps!
+                </div>
+                <div class="pkg-divider"></div>
+                <div class="pkg-price">
+                  Rp 277.500 <span class="per">/bulan</span>
+                </div>
+                <a href="#cta" class="pkg-cta">Pesan Sekarang</a>
+              </div>
+            </div>
+
+            <div class="pkg-card">
+              <span class="pkg-promo">50% OFF</span>
+              <div class="pkg-name">NEXUS</div>
+              <div class="pkg-speed speed-nexus">
+                400 <span class="unit">Mbps</span>
+              </div>
+              <div
+                style="
+                  font-size: 0.72rem;
+                  color: var(--text-dim);
+                  margin-top: 0.25rem;
+                "
+              >
+                Was 200 Mbps → Now 400 Mbps!
+              </div>
+              <div class="pkg-divider"></div>
+              <div class="pkg-price">
+                Rp 333.000 <span class="per">/bulan</span>
+              </div>
+              <a href="#cta" class="pkg-cta">Pesan Sekarang</a>
+            </div>
+
+            <div class="pkg-card">
+              <span class="pkg-promo">50% OFF</span>
+              <div class="pkg-name">PRIME</div>
+              <div class="pkg-speed speed-prime">
+                500 <span class="unit">Mbps</span>
+              </div>
+              <div class="pkg-divider"></div>
+              <div class="pkg-price">
+                Rp 555.000 <span class="per">/bulan</span>
+              </div>
+              <a href="#cta" class="pkg-cta">Pesan Sekarang</a>
+            </div>
+
+            <div class="pkg-card">
+              <span class="pkg-promo">50% OFF</span>
+              <div class="pkg-name">WONDER</div>
+              <div class="pkg-speed speed-wonder">
+                750 <span class="unit">Mbps</span>
+              </div>
+              <div class="pkg-divider"></div>
+              <div class="pkg-price">
+                Rp 721.500 <span class="per">/bulan</span>
+              </div>
+              <a href="#cta" class="pkg-cta">Pesan Sekarang</a>
+            </div>
+
+            <div class="pkg-card">
+              <span class="pkg-promo">50% OFF</span>
+              <div class="pkg-name">ULTRA</div>
+              <div class="pkg-speed speed-ultra">
+                1 <span class="unit">Gbps</span>
+              </div>
+              <div class="pkg-divider"></div>
+              <div class="pkg-price">
+                Rp 943.500 <span class="per">/bulan</span>
+              </div>
+              <a href="#cta" class="pkg-cta">Pesan Sekarang</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- WHY FIBER -->
+      <section id="why">
+        <div class="section-label">Mengapa Fiber Optik?</div>
+        <h2 class="section-title">
+          Keunggulan Internet Fiber Optik vs Teknologi Lain
+        </h2>
+        <div class="why-grid">
+          <div class="why-card">
+            <div class="why-icon purple">⚡</div>
+            <div class="why-title">Kecepatan Konsisten</div>
+            <p class="why-desc">
+              Tidak seperti internet kabel tembaga yang melambat saat jam sibuk,
+              fiber optik memberikan kecepatan stabil 24 jam penuh. Tidak ada
+              bandwidth sharing yang signifikan di layer fisik.
+            </p>
+          </div>
+          <div class="why-card">
+            <div class="why-icon cyan">🔄</div>
+            <div class="why-title">Upload = Download</div>
+            <p class="why-desc">
+              Teknologi GPON memberikan kecepatan simetris — upload secepat
+              download. Ideal untuk WFH, video call, live streaming, dan backup
+              cloud tanpa hambatan.
+            </p>
+          </div>
+          <div class="why-card">
+            <div class="why-icon green">🛡️</div>
+            <div class="why-title">Bebas Interferensi</div>
+            <p class="why-desc">
+              Kabel fiber optik menggunakan cahaya, bukan listrik. Tidak
+              terpengaruh cuaca buruk, perangkat elektronik sekitar, atau
+              gangguan elektromagnetik apapun.
+            </p>
+          </div>
+          <div class="why-card">
+            <div class="why-icon amber">📏</div>
+            <div class="why-title">Latensi Ultra Rendah</div>
+            <p class="why-desc">
+              Sinyal cahaya mencapai server lokal dalam kurang dari 10
+              milidetik. Cocok untuk gaming kompetitif, trading, video
+              conference real-time, dan smart home devices.
+            </p>
+          </div>
+          <div class="why-card">
+            <div class="why-icon pink">🔒</div>
+            <div class="why-title">Lebih Aman</div>
+            <p class="why-desc">
+              Fiber optik jauh lebih sulit disadap dibanding kabel tembaga atau
+              wireless. Tidak ada emisi elektromagnetik yang bisa diintersepsi
+              dari luar jaringan fisik Anda.
+            </p>
+          </div>
+          <div class="why-card">
+            <div class="why-icon blue">🌱</div>
+            <div class="why-title">Investasi Jangka Panjang</div>
+            <p class="why-desc">
+              Infrastruktur fiber optik dirancang tahan 25+ tahun dengan upgrade
+              kapasitas yang tidak memerlukan penggantian kabel fisik — cukup
+              upgrade perangkat di kedua ujungnya.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- CTA -->
+      <section id="cta">
+        <div class="cta-inner">
+          <div class="section-label" style="text-align: center">
+            Siap Upgrade Internet?
+          </div>
+          <h2 class="cta-title">
+            Mari Wujudkan Internet
+            <span
+              style="
+                background: linear-gradient(135deg, #8b5cf6, #06b6d4);
+                -webkit-background-clip: text;
+                -webkit-text-fill-color: transparent;
+              "
+              >Super Cepat</span
+            >
+            di Rumah Anda
+          </h2>
+          <p class="cta-sub">
+            Hubungi saya langsung untuk konsultasi gratis, cek ketersediaan
+            area, dan pemilihan paket terbaik sesuai budget dan kebutuhan Anda.
+            Promo April 2026 terbatas!
+          </p>
+          <div class="cta-contact">
+            <a
+              href="https://wa.me/6285748520948?text=Halo%20Rama%2C%20saya%20tertarik%20dengan%20paket%20MyRepublic.%20Boleh%20konsultasi%3F"
+              class="contact-pill wa"
+              target="_blank"
+            >
+              <span style="font-size: 1.1rem">💬</span>
+              <div>
+                <div
+                  style="
+                    font-size: 0.7rem;
+                    color: var(--text-dim);
+                    line-height: 1;
+                  "
+                >
+                  WhatsApp
+                </div>
+                <div>0857 - 4852 - 0948</div>
+              </div>
+            </a>
+            <a
+              href="https://myrepublic.co.id"
+              class="contact-pill"
+              target="_blank"
+            >
+              <span style="font-size: 1.1rem">🌐</span>
+              <div>
+                <div
+                  style="
+                    font-size: 0.7rem;
+                    color: var(--text-dim);
+                    line-height: 1;
+                  "
+                >
+                  Website
+                </div>
+                <div>myrepublic.co.id</div>
+              </div>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <footer>
+        <p>
+          © 2026 <span>Muhammad Octaviano Ramadhani</span> · Sales Specialist
+          MyRepublic Sinarmas · Dibuat dengan ❤️ untuk koneksi yang lebih baik
+        </p>
+      </footer>
+    </div>
+
+    <script>
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((e) => {
+            if (e.isIntersecting) {
+              e.target.style.opacity = "1";
+              e.target.style.transform = "translateY(0)";
+              e.target.style.transition =
+                "opacity 0.6s ease, transform 0.6s ease";
+            }
+          });
+        },
+        { threshold: 0.1 },
+      );
+
+      document
+        .querySelectorAll(".journey-step, .why-card, .pkg-card, .skill-card")
+        .forEach((el) => {
+          el.style.opacity = "0";
+          el.style.transform = "translateY(20px)";
+          observer.observe(el);
+        });
+    </script>
+  </body>
+</html>
